@@ -67,10 +67,19 @@
 ```
 ### Множественная рекурсия 
 На одной ветке сразу несколько рекурсивные вызовов (`car`-`cdr` рекурсивная обработка)
-```
+```lisp
 (defun fun (x)
   (cond (test end-value)
         (t (combiner (fun changed1-x)
                      (dun changed2-x)))))
 ```
 Найти первое число смешанного списка
+```lisp
+(defun first-number (lst)
+  (cond ((number lst) lst)
+        ((atom lst) nil)
+        (T (or (first-number (car lst))
+               (first-number (cdr lst))))))
+
+(first-number '((a b) (c 5) t 5)) => 5
+```
