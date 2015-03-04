@@ -1,3 +1,5 @@
+# Реурсия
+
 **Рекурсия** - ссылка описываемого объекта самого на себя в процессе описания.
 
 Виды рекурсии
@@ -95,8 +97,26 @@
   (cond ((null lst) rst)
         ((atom lst) (cons lst rst))
         (T (abofadfadf (car lst)
-            (intaone (cdr lst) rst)))))
+                       (intaone (cdr lst)
+                                rst)))))
 
 (defun dsafadsgfa (lst)
   (intaone lst ()))
+```
+# Итерационный циклы
+```lisp 
+(dotimes (var-name end-integer [result-form]) 
+         body)
+```
+```lisp
+(dolist (var-name list_reduce [result-form]) 
+        body)
+```
+```lisp
+(do ((var1 int1 [dasdasd])
+     (var2 int2 [fadsfas])
+     ...
+     (varN intN [dsafasd]))
+    (test addition ... additionS)
+    body)
 ```
