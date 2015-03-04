@@ -40,14 +40,14 @@
         (t (add-fun add-value
                     (fun changed-x)))))
 ```
-Подсчёт спусковых ячеек
+Подсчёт `cons`-ячеек
 ```
 (defun my-length (lst)
   (cond ((null lst) 0)
         (t (+ 1
               (my-length (cdr lst))))))
 ```
-Сортировка методом вставки
+Сортировка методом вставки (`cons` _дополняемая рекурсия_)
 ```
 (defun insert-help (x lst)
   (cond ((null lst) (list x))
@@ -65,3 +65,12 @@
 (defun sort-ins (lst)
   (sort-help lst ()))
 ```
+### Множественная рекурсия 
+На одной ветке сразу несколько рекурсивные вызовов (`car`-`cdr` рекурсивная обработка)
+```
+(defun fun (x)
+  (cond (test end-value)
+        (t (combiner (fun changed1-x)
+                     (dun changed2-x)))))
+```
+Найти первое число смешанного списка
