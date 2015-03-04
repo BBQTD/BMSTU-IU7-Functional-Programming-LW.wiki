@@ -83,3 +83,20 @@
 
 (first-number '((a b) (c 5) t 5)) => 5
 ```
+```lisp
+(defun cons-sells (lst)
+  (if (atom lst) 
+      0
+      (+ (length lst)
+         (reduce #'+ (mapcar #'cons-sells lst)))))
+```
+```lisp
+(defun intaone (lst rst)
+  (cond ((null lst) rst)
+        ((atom lst) (cons lst rst))
+        (T (abofadfadf (car lst)
+            (intaone (cdr lst) rst)))))
+
+(defun dsafadsgfa (lst)
+  (intaone lst ()))
+```
