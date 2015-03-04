@@ -1,0 +1,58 @@
+**Рекурсия** - ссылка описываемого объекта самого на себя в процессе описания.
+
+Виды рекурсии
+- Простая рекурсия. Единственный рекурсивный вызов в теле функции.
+- Рекурсия второго порядка. Несколько рекурсивные вызовов в теле функции.
+- Взаимная рекурсия.
+
+```
+(defun my_member (el list)
+  (cond ((null lst) Nil)
+        ((equal el (car lst)) T)
+        (T (my-member el '(cdr lst)))))
+```
+
+## Классификация
+
+###Хвостовая рекурсия
+
+```
+(def fun (x)
+  (cond (end_test1 end-value1)
+        (end-test2 end-value2)
+        (t  (fun reduced-x))))
+```
+Найти первый нечётный элемент, на всех уровнях
+```
+(defun first-odd (lst)
+  (cond ((null lst) Nil)
+        ((odd (first lst)) (first lst))
+        (T (first-odd (cdr lst)))))
+
+(defun first (lst)
+  (cond ((atom lst) lst)
+         (T (first (car lst)))))
+```
+### Дополняемая рекурсия
+```
+(defun fun (x)
+  (cond (test end-value)
+        (t (add-fun add-value
+                    (fun changed-x)))))
+```
+Подсчёт спусковых ячеек
+```
+(defun my-length (lst)
+  (cond ((null lst) 0)
+        (t (+ 1
+              (my-length (cdr lst))))))
+```
+Сортировка методом вставки
+```
+(defun insert-help (x lst)
+  (cond ((null lst) (list x))
+        ((<= x (car lst)) (cons x lst))
+        (T (cons (car lst) 
+                 (insert-help x 
+                              (cdr lst))))))
+```
