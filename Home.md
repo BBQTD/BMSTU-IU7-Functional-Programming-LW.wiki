@@ -55,4 +55,13 @@
         (T (cons (car lst) 
                  (insert-help x 
                               (cdr lst))))))
+
+(defun sort-help (lst1 lst2)
+  (cond ((null lst1) lst2)
+        (T (sort-help (cdr lst1)
+                      (insert-help (car lst1)
+                                   lst2)))))
+
+(defun sort-ins (lst)
+  (sort-help lst ()))
 ```
