@@ -1,1 +1,2 @@
 #####[Лекция 4. Рекурсия](https://github.com/BBQTD/BMSTU-IU7-Functional-Programming-LW/wiki/Рекурсия)
+#####[Лекция X. Абстрактный подход](https://github.com/BBQTD/BMSTU-IU7-Functional-Programming-LW/wiki/Абстрактный-подход)
